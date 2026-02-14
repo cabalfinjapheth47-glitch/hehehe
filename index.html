@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 🌹</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+        #card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 350px;
+            z-index: 10;
+        }
+        h1 { color: #ff4d6d; transition: 0.3s; }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 50px;
+        }
+        button, input[type="submit"] {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        #yesBtn { background: #ff4d6d; color: white; }
+        #noBtn { background: #adb5bd; color: white; position: relative; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="card">
+    <div id="ask-section">
+        <h1 id="headline">Will you let me court you? 🌹</h1>
+        <p id="subtext">I'd love to show you how much you mean to me.</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="sendResponse('Yes')">Yes</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="sendResponse('No (but I clicked it anyway)')">No</button>
+        </div>
+    </div>
+
+    <form id="courtForm" action="https://formspree.io/f/mnjbdjgy" method="POST" class="hidden">
+        <input type="text" name="Response" id="responseInput">
+        <button type="submit" id="submitForm">Submit</button>
+    </form>
+
+    <div id="success-message" class="hidden">
+        <h1 style="font-size: 3rem;">💖</h1>
+        <h2>It's a Yes!</h2>
+        <p>Check your messages, I'm probably smiling like crazy right now.</p>
+    </div>
+</div>
+
+<script>
+    let noCount = 0;
+
+    function moveNo() {
+        const noBtn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+        
+        noCount++;
+        if(noCount > 3) {
+            document.getElementById('headline').innerText = "Running away won't work! 😉";
+        }
+    }
+
+    async function sendResponse(answer) {
+        // 1. Fill the hidden form
+        document.getElementById('responseInput').value = answer;
+        
+        // 2. Show loading or immediate success
+        document.getElementById('ask-section').classList.add('hidden');
+        document.getElementById('success-message').classList.remove('hidden');
+        document.body.style.backgroundColor = "#ffb3c1";
+
+        // 3. Send to Formspree via AJAX so the page doesn't redirect
+        const form = document.getElementById('courtForm');
+        const data = new FormData(form);
+        await fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+        });
+    }
+</script>
+
+</body>
+</html>
